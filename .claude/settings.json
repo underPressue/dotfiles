@@ -234,7 +234,16 @@
     "aws-dev-toolkit@claude-plugins-official": true,
     "aws-core@claude-plugins-official": true,
     "aws-agents@claude-plugins-official": true,
-    "redis-development@claude-plugins-official": true
+    "redis-development@claude-plugins-official": true,
+    "ponytail@ponytail": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
