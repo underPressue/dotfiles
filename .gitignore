@@ -8,5 +8,6 @@
 
 .agent-loop/
 .claude/skills/synced/
+.agents/skills/synced/
 *.bak
 __pycache__/
