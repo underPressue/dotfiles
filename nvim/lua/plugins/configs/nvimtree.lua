@@ -1,4 +1,12 @@
 local options = {
+  on_attach = function(bufnr)
+    local api = require "nvim-tree.api"
+    api.config.mappings.default_on_attach(bufnr)
+    -- upstream crashes when the cursor is on a line without a node
+    vim.keymap.set("n", "<BS>", function()
+      if api.tree.get_node_under_cursor() then api.node.navigate.parent_close() end
+    end, { buffer = bufnr, desc = "nvim-tree: Close Directory" })
+  end,
   filters = {
     dotfiles = true,
     exclude = { vim.fn.stdpath "config" .. "/lua/custom" },
