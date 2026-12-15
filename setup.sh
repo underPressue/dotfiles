@@ -204,7 +204,7 @@ setup_voice_transcribe() {
 
     ln -s "$plist_src" "$plist_dst"
 
-    local vault="$HOME/Library/Mobile Documents/com~apple~CloudDocs/elBrain"
+    local vault="$HOME/Library/CloudStorage/GoogleDrive-elrocie@gmail.com/My Drive/BRAIN"
     mkdir -p "$vault/inbox" "$vault/voice-memos" "$vault/media/voice-memos"
 
     launchctl load "$plist_dst"

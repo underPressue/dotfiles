@@ -7,8 +7,8 @@ return {
   opts = {
     workspaces = {
       {
-        name = "elBrain",
-        path = "~/Library/Mobile Documents/com~apple~CloudDocs/elBrain",
+        name = "BRAIN",
+        path = "~/Library/CloudStorage/GoogleDrive-elrocie@gmail.com/My Drive/BRAIN",
       },
     },
     attachments = {

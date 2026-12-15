@@ -1,6 +1,6 @@
 #!/bin/bash
 
-VAULT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/elBrain"
+VAULT="$HOME/Library/CloudStorage/GoogleDrive-elrocie@gmail.com/My Drive/BRAIN"
 ICLOUD="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
 INBOX="$HOME/Library/Mobile Documents/iCloud~is~workflow~my~workflows/Documents/audio"
 OUTPUT="$VAULT/voice-memos"
