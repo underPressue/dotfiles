@@ -180,32 +180,59 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
 
-# --- local Qwen3.6-35B-A3B (oMLX) as Claude Code backend ---
-qwen() {
-  local base="http://127.0.0.1:8000"
-  if ! curl -sf --max-time 3 "$base/v1/models" >/dev/null 2>&1; then
-    echo "qwen: starting oMLX…"
-    nohup ~/omlx063/bin/omlx serve \
-      --model-dir ~/.cache/lm-studio/models/lmstudio-community \
-      --host 127.0.0.1 --port 8000 >/tmp/omlx-serve.log 2>&1 &
-    local up=0
-    for i in {1..40}; do sleep 3; curl -sf --max-time 3 "$base/v1/models" >/dev/null 2>&1 && { up=1; break; }; done
-    [ "$up" = 1 ] && echo "qwen: oMLX ready" || { echo "qwen: oMLX failed (see /tmp/omlx-serve.log)"; return 1; }
-  fi
+# --- local LLM facade: http://127.0.0.1:8000, model id "local"; active model in ~/.config/local-llm/env ---
+LLM_BASE="http://127.0.0.1:8000"
+llm-up() {
+  curl -sf --max-time 3 "$LLM_BASE/v1/models" >/dev/null 2>&1 && return 0
+  source ~/.config/local-llm/env
+  echo "llm: starting ${LLM_MODEL_PATH:t} (${LLM_ENGINE:-omlx})…"
+  case "${LLM_ENGINE:-omlx}" in
+    mtplx) nohup "${~LLM_MTPLX}" serve --model "${~LLM_MODEL_PATH}" --model-id local --host 127.0.0.1 --port 8000 \
+             --no-auth --yes >/tmp/llm-serve.log 2>&1 & ;;
+    omlx) _llm-omlx-prepare; nohup "${~LLM_OMLX}" serve --model-dir ~/.config/local-llm/models --host 127.0.0.1 --port 8000 \
+             --base-path "${~LLM_DATA}" --headless >/tmp/llm-serve.log 2>&1 & ;;
+    *) echo "llm: unknown LLM_ENGINE=$LLM_ENGINE"; return 1 ;;
+  esac
+  for i in {1..60}; do sleep 3; curl -sf --max-time 3 "$LLM_BASE/v1/models" >/dev/null 2>&1 && { echo "llm: ready"; return 0; }; done
+  echo "llm: failed (see /tmp/llm-serve.log)"; return 1
+}
+# oMLX keys settings by dir name; expose the active model as "local"
+_llm-omlx-prepare() {
+  local name="${LLM_MODEL_PATH:t}"
+  rm -f ~/.config/local-llm/models/*(N@)
+  ln -s "${~LLM_MODEL_PATH}" ~/.config/local-llm/models/"$name"
+  mkdir -p "${~LLM_DATA}"
+  python3 - "${~LLM_DATA}/model_settings.json" "$name" "$LLM_MODEL_SETTINGS" <<'PY'
+import json, os, sys
+path, name, extra = sys.argv[1:]
+s = json.load(open(path)) if os.path.exists(path) else {"version": 3, "models": {}}
+for m in s["models"].values():
+    m.pop("model_alias", None)
+m = s["models"].setdefault(name, {})
+m["model_alias"] = "local"
+m["mtp_enabled"] = True
+m.update(json.loads(extra or "{}"))
+json.dump(s, open(path, "w"), indent=2)
+PY
+}
+llm-stop() { lsof -ti :8000 | xargs kill -9 2>/dev/null && echo "llm: stopped" || echo "llm: not running"; }
+llm-restart() { llm-stop; sleep 1; llm-up; }
+llm() {
+  llm-up || return 1
+  source ~/.config/local-llm/env
   local sys='Local assistant for routine tasks. Tools: Bash, Read, Edit. For internet & socials, run these installed CLIs via Bash (prefer over raw curl; add --json to parse):
 - Web search:  ~/.config/web-cli/web-cli search "<query>" [--limit N] [--json]
 - Read a page: ~/.config/web-cli/web-cli fetch "<url>" [--max N] [--json]
 - Reddit (u/elrocie): ~/.config/reddit-cli/reddit-cli {post <ref>|feed|sub <name>|me} [--json]
 - X/Twitter:   ~/.config/x-cli/x-cli {tweet <ref>|home|user <@handle>|search <q>|me} [--json]
 For any digest, summary, or catch-up request on Reddit, X, a subreddit, an account, or a topic: FIRST read the file ~/.config/llm-digests/digest-playbook.md and follow it exactly — pull real data via the CLI before writing, and never fabricate.'
-  ANTHROPIC_BASE_URL="$base" \
+  ANTHROPIC_BASE_URL="$LLM_BASE" \
   ANTHROPIC_AUTH_TOKEN="local" ANTHROPIC_API_KEY="local" \
-  ANTHROPIC_MODEL="Qwen3.6-35B-A3B-MLX-6bit" \
-  ANTHROPIC_DEFAULT_HAIKU_MODEL="Qwen3.6-35B-A3B-MLX-6bit" \
-  CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144 \
+  ANTHROPIC_MODEL="local" \
+  ANTHROPIC_DEFAULT_HAIKU_MODEL="local" \
+  CLAUDE_CODE_MAX_CONTEXT_TOKENS="$LLM_CONTEXT" \
   claude --dangerously-skip-permissions --bare \
     --strict-mcp-config --mcp-config ~/.claude/qwen-mcp-empty.json \
     --append-system-prompt "$sys" \
     "$@"
 }
-qwen-stop() { lsof -ti :8000 | xargs kill -9 2>/dev/null && echo "oMLX stopped" || echo "oMLX not running"; }

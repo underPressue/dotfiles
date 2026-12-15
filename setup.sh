@@ -212,6 +212,10 @@ setup_voice_transcribe() {
 }
 
 # Main installation function
+# Not automated, recreate by hand (Python 3.11, absolute paths inside venvs, do not move them):
+#   python3.11 -m venv ~/.local/share/omlx084 && ~/.local/share/omlx084/bin/pip install <omlx-0.8.4 wheel from GitHub releases>
+#   python3.11 -m venv ~/.local/share/mtplx-venv   (fallback engine, see ~/.config/local-llm/env)
+# herdr Telegram bridge: clone spancerxing/herdr-telegram-bridge into ~/.local/share/herdr-plugins/, then register it in herdr
 install_all() {
     print_status "Starting dotfiles setup and application installation..."
     
