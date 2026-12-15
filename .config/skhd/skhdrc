@@ -14,6 +14,7 @@ cmd + alt + ctrl + shift - i : open -a "Claude"
 cmd + alt + ctrl + shift - p : open -a "Кинопаб"
 cmd + alt + ctrl + shift - a : open -a "Arc"
 cmd + alt + ctrl + shift - c : open -a "Google Chrome"
+cmd + alt + ctrl + shift - k : open -a "Kitty"
 
 # cmd + alt + ctrl + shift - z : skhd -k "cmd - z"
 # cmd + alt + ctrl + shift - v : skhd -k "cmd - v"
@@ -32,4 +33,3 @@ cmd + alt + ctrl + shift - e : ~/Sidecar connect Uranus
 cmd + alt + ctrl + shift - up : skhd -k "ctrl + cmd - f"
 cmd + alt + ctrl + shift - right : ~/.config/skhd/tile.sh right
 cmd + alt + ctrl + shift - left : ~/.config/skhd/tile.sh left
-
