@@ -3,3 +3,8 @@
 - if write comment, write it short and single string
 - write absolute minimum comments for code. dont write comments for short obvious functions and those which names speaks for itself
 - allways write comments with //
+
+# Communication
+- Не сыпать спецтерминами (CVD, OI, ib25, POC, VAH, базис и т.п.). Объяснять простым языком: что происходит и почему, без жаргона. Если термин нужен — коротко расшифровать в скобках.
+- Не сокращать «волатильность» до «вола» — писать полностью.
+- Не использовать самодельное слово «дольник» — говорить «локальный минимум» / «нижняя точка».
