@@ -63,7 +63,7 @@ The cookie expires eventually; when `me`/`feed` start returning 403, re-capture:
 1. reddit.com logged in → DevTools → **Network** → filter **Doc** → `Cmd+R`.
 2. Click the top `www.reddit.com` **document** request (must contain `reddit_session`) →
    right-click → **Copy → Copy as cURL**.
-3. In a **real terminal** (Terminal.app — Codex's shell has an isolated clipboard, `pbpaste` there
+3. In a **real terminal** (Terminal.app — Claude's shell has an isolated clipboard, `pbpaste` there
    sees nothing): `pbpaste | ~/.config/reddit-cli/reddit-cli set-cookie`
    — parses the full cookie + matching UA, verifies via `me`, writes config.
 
@@ -71,7 +71,7 @@ Alternative: paste the cURL into `~/.config/reddit-cli/curl.txt` and import it.
 
 ## Files
 
-- `~/.Codex/skills/reddit-cli/reddit_cli.py` — CLI + importable `RedditClient`, `fetch_post/fetch_feed/fetch_subreddit/fetch_me`.
+- `~/.agents/skills/reddit-cli/reddit_cli.py` — CLI + importable `RedditClient`, `fetch_post/fetch_feed/fetch_subreddit/fetch_me`.
 - `~/.config/reddit-cli/config.json` — `{cookie, user_agent}`, chmod 600.
 - `~/.config/reddit-cli/venv/` — venv with **curl_cffi** (required) + browser_cookie3.
 - `~/.config/reddit-cli/reddit-cli` — launcher shim.

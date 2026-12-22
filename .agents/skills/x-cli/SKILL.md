@@ -38,7 +38,7 @@ Common: `--limit N` (20), `--text-max N` (280, per-tweet truncation), `--full`, 
 ```
 ~/.config/x-cli/x-cli home --limit 20
 ~/.config/x-cli/x-cli user nasa --limit 15
-~/.config/x-cli/x-cli search "Codex" --product Latest
+~/.config/x-cli/x-cli search "claude code" --product Latest
 ~/.config/x-cli/x-cli tweet https://x.com/user/status/1234567890
 ~/.config/x-cli/x-cli --json home --limit 40   # for the digest layer
 ```
@@ -57,7 +57,7 @@ When `me`/`home` start failing (401/expired cookie), re-capture:
 
 1. x.com logged in → DevTools → **Application → Cookies → https://x.com**.
 2. Copy the **Value** of `auth_token` and of `ct0`.
-3. In a **real terminal** (Codex's shell has an isolated clipboard):
+3. In a **real terminal** (Claude's shell has an isolated clipboard):
    `printf 'auth_token=<v>; ct0=<v>' | ~/.config/x-cli/x-cli set-cookie`
    (or pipe a full Copy-as-cURL: `pbpaste | ~/.config/x-cli/x-cli set-cookie`).
 
@@ -74,7 +74,7 @@ When `me`/`home` start failing (401/expired cookie), re-capture:
 
 ## Files
 
-- `~/.Codex/skills/x-cli/x_cli.py` — CLI + importable `XClient`, `fetch_home/fetch_user_tweets/fetch_search/fetch_tweet/fetch_me`.
+- `~/.agents/skills/x-cli/x_cli.py` — CLI + importable `XClient`, `fetch_home/fetch_user_tweets/fetch_search/fetch_tweet/fetch_me`.
 - `~/.config/x-cli/config.json` — `{cookie, ct0, bearer, user_agent}`, chmod 600.
 - `~/.config/x-cli/queryids.json` — resolved GraphQL queryIds, cached by JS build hash.
 - `~/.config/x-cli/venv/` — venv with curl_cffi (required).
